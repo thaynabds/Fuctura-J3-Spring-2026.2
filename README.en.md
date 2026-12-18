@@ -25,12 +25,33 @@ mvnw.cmd spring-boot:run
 **Check that it works:** with the application running, in another terminal run:
 
 ```bash
-curl http://localhost:8080/categoria
+curl -u visitante:Visitante@Demo2026 http://localhost:8080/categoria
 ```
 
 You should see the 3 sample categories in JSON (`Informática`, `Ficção científica` and `Terror`).
 
 > If you get `Permission denied` on Linux/macOS, run `chmod +x mvnw` and try again.
+
+---
+
+## 🔑 Demo access
+
+Open <http://localhost:8080/painel> and sign in with one of the demo users:
+
+| Profile | User | Password | What they can do |
+|---|---|---|---|
+| Administrator | `admin` | `Admin@Demo2026` | Read, create, edit and delete books and categories |
+| Visitor | `visitante` | `Visitante@Demo2026` | Read only |
+
+These are demo users with sample data. Do not reuse these passwords anywhere else.
+
+The JSON API (`/categoria` and `/livro`) uses HTTP Basic authentication, so the `curl` examples use `-u user:password`. Example of creating a category as administrator:
+
+```bash
+curl -u admin:Admin@Demo2026 -X POST http://localhost:8080/categoria \
+  -H "Content-Type: application/json" \
+  -d '{"nome":"Romance","descricao":"Livros de romance"}'
+```
 
 ---
 
