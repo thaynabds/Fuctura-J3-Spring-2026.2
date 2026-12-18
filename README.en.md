@@ -2,7 +2,7 @@
 
 # Biblioteca Sábado — REST API with Spring Boot
 
-REST API to manage **categories** and **books** of a library. Project from the J2 Spring module of the Java Full-Stack course at Fuctura Tecnologia (Recife-PE, Brazil), based on the example given in class.
+REST API to manage **categories** and **books** of a library. Project from the J3 Spring module of the Java Full-Stack course at Fuctura Tecnologia (Recife-PE, Brazil), based on the example given in class.
 
 ---
 
@@ -151,4 +151,4 @@ A security review of the code was done. The fixed points and what was left out a
 
 ## 🙋 Author
 
-Thayná Batista da Silva — Java Full-Stack course, J2 Spring module, Fuctura Tecnologia (Recife-PE, Brazil).
+Thayná Batista da Silva — Java Full-Stack course, J3 Spring module, Fuctura Tecnologia (Recife-PE, Brazil).

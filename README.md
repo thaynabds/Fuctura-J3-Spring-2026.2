@@ -2,7 +2,7 @@
 
 # Biblioteca Sábado — API REST com Spring Boot
 
-API REST para gerenciar **categorias** e **livros** de uma biblioteca. Projeto do módulo J2 Spring do curso Java Full-Stack da Fuctura Tecnologia (Recife-PE), baseado no exemplo dado em aula.
+API REST para gerenciar **categorias** e **livros** de uma biblioteca. Projeto do módulo J3 Spring do curso Java Full-Stack da Fuctura Tecnologia (Recife-PE), baseado no exemplo dado em aula.
 
 ---
 
@@ -151,4 +151,4 @@ Foi feita uma revisão de segurança do código. Os pontos corrigidos e o que fi
 
 ## 🙋 Autora
 
-Thayná Batista da Silva — curso Java Full-Stack, módulo J2 Spring, Fuctura Tecnologia (Recife-PE).
+Thayná Batista da Silva — curso Java Full-Stack, módulo J3 Spring, Fuctura Tecnologia (Recife-PE).

@@ -78,7 +78,7 @@ Revisão feita lendo o código do exemplo do professor (versão de 14/12) e a ve
 
 | Item | Motivo |
 |---|---|
-| Autenticação e autorização (qualquer cliente cria ou apaga dados) | Não faz parte do escopo do módulo J2. Exige Spring Security. |
+| Autenticação e autorização (qualquer cliente cria ou apaga dados) | Não faz parte do escopo do módulo J3. Exige Spring Security. |
 | Validação com anotações (`@NotBlank`, `@Size`) | Exige a dependência `spring-boot-starter-validation`, que não foi adicionada nesta versão. Hoje a validação é feita no serviço. |
 | Limite de tamanho de campos | Depende de validação com anotações (acima). |
 | Senha vazia no H2 | Aceitável só no banco em memória de desenvolvimento. Não usar em produção. |
