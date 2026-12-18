@@ -1,5 +1,7 @@
 **🌐 Idioma:** Português · [English](README.en.md) · [Español](README.es.md)
 
+**🌐 Demo online:** <https://thaynabdstec.com/biblioteca/>
+
 # Biblioteca Sábado — API REST com Spring Boot
 
 API REST para gerenciar **categorias** e **livros** de uma biblioteca. Projeto do módulo J3 Spring do curso Java Full-Stack da Fuctura Tecnologia (Recife-PE), baseado no exemplo dado em aula.
