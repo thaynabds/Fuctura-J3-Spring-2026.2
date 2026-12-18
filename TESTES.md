@@ -104,3 +104,20 @@ Tests run: 13, Failures: 0 — LivroControllerTest
 Tests run: 38, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
+
+## Verificação no ar (demonstração pública)
+
+Conferido em 18/12/2026, depois da publicação em `https://thaynabdstec.com/biblioteca/`:
+
+| Verificação | Resultado esperado | Resultado |
+|---|---|---|
+| Tela de login | 200 | 200 |
+| API sem login | 401 | 401 |
+| API com usuário visitante (consulta) | 200 | 200 |
+| Login por formulário (admin) | redireciona para o painel | redireciona para `/biblioteca/painel` |
+| Painel com admin | mostra formulários de criação | mostra "Novo livro" e "Nova categoria" |
+| Console H2 | indisponível em produção | 404 (mesmo para admin) |
+| Cookie de sessão | HttpOnly, Secure e SameSite=Lax | HttpOnly, Secure e SameSite=Lax |
+| Outras rotas do servidor (`/vetclinic/`, portfólio, currículo) | 200 | 200 |
+
+Durante a verificação foi criada e apagada uma categoria de teste na demonstração (HTTP 204 na exclusão).
