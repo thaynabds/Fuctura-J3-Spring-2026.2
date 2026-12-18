@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar - Biblioteca Sábado</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body class="login">
+<main class="cartao">
+    <h1>Biblioteca Sábado</h1>
+    <p class="aviso" th:if="${mensagem}" th:text="${mensagem}">mensagem</p>
+    <form th:action="@{/login}" method="post">
+        <label>Usuário
+            <input type="text" name="username" required autocomplete="username">
+        </label>
+        <label>Senha
+            <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+    <section class="demo" th:if="${exibirCredenciais}">
+        <h2>Usuários de demonstração</h2>
+        <p>Administrador (consulta, cria, edita e exclui):<br>
+            <code th:text="${adminUsuario}">admin</code> / <code th:text="${adminSenha}">senha</code></p>
+        <p>Visitante (só consulta):<br>
+            <code th:text="${visitanteUsuario}">visitante</code> / <code th:text="${visitanteSenha}">senha</code></p>
+        <p>Sistema de demonstração: os dados são de exemplo e podem ser alterados por qualquer pessoa com acesso de administrador.</p>
+    </section>
+</main>
+</body>
+</html>

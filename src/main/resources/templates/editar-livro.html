@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar livro - Biblioteca Sábado</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header><h1>Biblioteca Sábado</h1><a class="botao secundario" th:href="@{/painel}">Voltar ao painel</a></header>
+<main>
+    <section>
+        <h2>Editar livro</h2>
+        <form class="linha" th:action="@{/painel/livros/{id}(id=${livro.id})}" method="post">
+            <label>Título <input type="text" name="titulo" required maxlength="200" th:value="${livro.titulo}"></label>
+            <label>Autor <input type="text" name="autor" maxlength="200" th:value="${livro.autor}"></label>
+            <label>Edição
+                <select name="edicao" required>
+                    <option th:each="e : ${edicoes}" th:value="${e}" th:text="${e}"
+                            th:selected="${e == livro.edicao}">PRIMEIRA</option>
+                </select>
+            </label>
+            <label>Categoria
+                <select name="categoriaId" required>
+                    <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nome}"
+                            th:selected="${livro.categoria != null and cat.id == livro.categoria.id}">Categoria</option>
+                </select>
+            </label>
+            <label>Texto <textarea name="texto" maxlength="2000" th:text="${livro.texto}"></textarea></label>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

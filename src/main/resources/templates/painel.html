@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel - Biblioteca Sábado</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header>
+    <h1>Biblioteca Sábado</h1>
+    <span>
+        <span class="badge" th:text="${usuario} + (${admin} ? ' (administrador)' : ' (visitante)')">usuário</span>
+        &nbsp;
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit" class="secundario">Sair</button>
+        </form>
+    </span>
+</header>
+
+<main>
+    <p class="mensagem sucesso" th:if="${sucesso}" th:text="${sucesso}">ok</p>
+    <p class="mensagem erro" th:if="${erro}" th:text="${erro}">erro</p>
+
+    <section>
+        <h2>Livros</h2>
+        <form class="linha" th:action="@{/painel}" method="get">
+            <label>Categoria
+                <select name="categoria">
+                    <option value="">Todas</option>
+                    <option th:each="cat : ${categorias}" th:value="${cat.id}"
+                            th:selected="${categoriaFiltro != null and categoriaFiltro == cat.id}"
+                            th:text="${cat.nome}">Categoria</option>
+                </select>
+            </label>
+            <label>Buscar por título
+                <input type="text" name="busca" th:value="${busca}" placeholder="Ex.: time">
+            </label>
+            <button type="submit">Filtrar</button>
+        </form>
+
+        <p class="vazio" th:if="${#lists.isEmpty(livros)}">Nenhum livro encontrado.</p>
+        <table th:unless="${#lists.isEmpty(livros)}">
+            <thead>
+            <tr><th>ID</th><th>Título</th><th>Autor</th><th>Edição</th><th>Categoria</th><th th:if="${admin}">Ações</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="livro : ${livros}">
+                <td th:text="${livro.id}">1</td>
+                <td th:text="${livro.titulo}">Título</td>
+                <td th:text="${livro.autor}">Autor</td>
+                <td th:text="${livro.edicao}">PRIMEIRA</td>
+                <td th:text="${livro.categoria?.nome}">Categoria</td>
+                <td th:if="${admin}">
+                    <div class="acoes">
+                        <a class="botao secundario" th:href="@{/painel/livros/{id}/editar(id=${livro.id})}">Editar</a>
+                        <form th:action="@{/painel/livros/{id}/excluir(id=${livro.id})}" method="post">
+                            <button type="submit" class="perigo">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${admin}">
+            <h2 style="margin-top:24px">Novo livro</h2>
+            <form class="linha" th:action="@{/painel/livros}" method="post">
+                <label>Título <input type="text" name="titulo" required maxlength="200"></label>
+                <label>Autor <input type="text" name="autor" maxlength="200"></label>
+                <label>Edição
+                    <select name="edicao" required>
+                        <option th:each="e : ${edicoes}" th:value="${e}" th:text="${e}">PRIMEIRA</option>
+                    </select>
+                </label>
+                <label>Categoria
+                    <select name="categoriaId" required>
+                        <option th:each="cat : ${categorias}" th:value="${cat.id}" th:text="${cat.nome}">Categoria</option>
+                    </select>
+                </label>
+                <label>Texto <textarea name="texto" maxlength="2000"></textarea></label>
+                <button type="submit">Criar livro</button>
+            </form>
+        </div>
+    </section>
+
+    <section>
+        <h2>Categorias</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Nome</th><th>Descrição</th><th th:if="${admin}">Ações</th></tr></thead>
+            <tbody>
+            <tr th:each="cat : ${categorias}">
+                <td th:text="${cat.id}">1</td>
+                <td th:text="${cat.nome}">Nome</td>
+                <td th:text="${cat.descricao}">Descrição</td>
+                <td th:if="${admin}">
+                    <div class="acoes">
+                        <a class="botao secundario" th:href="@{/painel/categorias/{id}/editar(id=${cat.id})}">Editar</a>
+                        <form th:action="@{/painel/categorias/{id}/excluir(id=${cat.id})}" method="post">
+                            <button type="submit" class="perigo">Excluir</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${admin}">
+            <h2 style="margin-top:24px">Nova categoria</h2>
+            <form class="linha" th:action="@{/painel/categorias}" method="post">
+                <label>Nome <input type="text" name="nome" required maxlength="100"></label>
+                <label>Descrição <input type="text" name="descricao" maxlength="255"></label>
+                <button type="submit">Criar categoria</button>
+            </form>
+        </div>
+    </section>
+</main>
+</body>
+</html>

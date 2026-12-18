@@ -38,6 +38,28 @@ public class LivroService {
         return list;
     }
 
+    public List<Livro> listarTodos() {
+        return livroRepository.findAll();
+    }
+
+    // Sem erro quando a categoria não tem livros (usada pelo painel)
+    public List<Livro> listarPorCategoria(Integer categoriaId) {
+        return livroRepository.findAllByCategoriaId(categoriaId);
+    }
+
+    @Transactional
+    public Livro atualizar(Integer id, Livro dados, Integer categoriaId) {
+        Livro atual = findById(id);
+        validarDados(dados);
+        Categoria categoria = categoriaService.findById(categoriaId);
+        atual.setTitulo(dados.getTitulo());
+        atual.setAutor(dados.getAutor());
+        atual.setTexto(dados.getTexto());
+        atual.setEdicao(dados.getEdicao());
+        atual.setCategoria(categoria);
+        return livroRepository.save(atual);
+    }
+
     @Transactional
     public Livro save(Livro livro, Integer categoriaId) {
         validarDados(livro);

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Editar categoria - Biblioteca Sábado</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<header><h1>Biblioteca Sábado</h1><a class="botao secundario" th:href="@{/painel}">Voltar ao painel</a></header>
+<main>
+    <section>
+        <h2>Editar categoria</h2>
+        <form class="linha" th:action="@{/painel/categorias/{id}(id=${categoria.id})}" method="post">
+            <label>Nome <input type="text" name="nome" required maxlength="100" th:value="${categoria.nome}"></label>
+            <label>Descrição <input type="text" name="descricao" maxlength="255" th:value="${categoria.descricao}"></label>
+            <button type="submit">Salvar</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

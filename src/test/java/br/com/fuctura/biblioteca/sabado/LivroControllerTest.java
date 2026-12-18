@@ -7,15 +7,18 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /** Testes da API de livros. Cada teste roda numa transação que é desfeita ao final. */
 @SpringBootTest
 @Transactional
+@WithMockUser(roles = "ADMIN")
 class LivroControllerTest {
 
     @Autowired
@@ -25,7 +28,7 @@ class LivroControllerTest {
 
     @BeforeEach
     void setUp() {
-        mvc = MockMvcBuilders.webAppContextSetup(context).build();
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
     }
 
     @Test
@@ -102,6 +105,21 @@ class LivroControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"titulo\":\"X\",\"autor\":\"Y\",\"texto\":\"z\",\"edicao\":\"QUARTA\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void atualizaLivroComPut() throws Exception {
+        mvc.perform(put("/livro/2").param("categoria", "3")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"titulo\":\"Engenharia de software\",\"autor\":\"Louis Gerstner\","
+                                + "\"texto\":\"Atualizado\",\"edicao\":\"SEGUNDA\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.titulo").value("Engenharia de software"))
+                .andExpect(jsonPath("$.edicao").value("SEGUNDA"));
+
+        mvc.perform(get("/livro").param("categoria", "3"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1));
     }
 
     @Test

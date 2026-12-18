@@ -15,12 +15,18 @@ Requisito: Java 21. No Windows, use `mvnw.cmd test`.
 | Item | Situação |
 |---|---|
 | Código escrito e revisado por leitura | Sim |
-| Testes escritos | Sim (22 testes, listados abaixo) |
-| Testes executados com sucesso | **Ainda não** — ver "Registro de execuções" |
+| Testes escritos | Sim (38 testes, listados abaixo) |
+| Testes executados com sucesso | Sim — última execução: 38 de 38 (ver "Registro de execuções") |
 
 > Esta versão ainda não teve os testes executados. O resultado só deve ser registrado depois que `./mvnw test` rodar de verdade; a seção de registro abaixo está em branco de propósito.
 
 ## Testes automatizados
+
+### `SegurancaTest` (15 testes)
+- Sem login: API retorna 401; painel redireciona para `/login`; tela de login é pública.
+- Login por formulário: senha correta vai para `/painel`; senha errada volta para `/login?erro`.
+- API com HTTP Basic: visitante consulta e não cria (403); senha errada (401); admin cria.
+- Painel: visitante não vê formulários de escrita e não cria nem acessa edição (403); admin vê os formulários; POST sem token CSRF é recusado (403); admin cria categoria pelo painel.
 
 ### `SabadoApplicationTests`
 - `contextLoads` — o contexto Spring sobe sem erro.
@@ -86,10 +92,15 @@ Preencher a cada execução de `./mvnw test`. Não apagar as execuções antigas
 
 | Data | Ambiente (SO, Java, Maven) | Comando | Testes executados | Falhas | Resultado |
 |---|---|---|---|---|---|
-| _pendente_ | _pendente_ | `./mvnw test` | _pendente_ | _pendente_ | _pendente_ |
+| 18/12/2026 | Linux 7.0, Java 21.0.13, Maven Wrapper do projeto | `./mvnw test` | 38 (1 + 9 + 13 + 15) | 0 | BUILD SUCCESS |
 
 Saída completa (colar o trecho final do log, com a linha `Tests run:` e `BUILD SUCCESS` ou `BUILD FAILURE`):
 
 ```text
-(pendente)
+Tests run: 9, Failures: 0 — CategoriaControllerTest
+Tests run: 1, Failures: 0 — SabadoApplicationTests
+Tests run: 15, Failures: 0 — SegurancaTest
+Tests run: 13, Failures: 0 — LivroControllerTest
+Tests run: 38, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
 ```

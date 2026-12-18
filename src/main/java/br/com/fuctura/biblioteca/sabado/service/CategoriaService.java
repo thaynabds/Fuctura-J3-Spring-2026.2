@@ -39,11 +39,18 @@ public class CategoriaService {
     }
 
     @Transactional
-    public Categoria update(Categoria categoria) {
-        findById(categoria.getId());
-        validarNome(categoria);
-        verificarNomeDisponivel(categoria);
-        return categoriaRepository.save(categoria);
+    public Categoria update(Categoria dados) {
+        Categoria atual = findById(dados.getId());
+        validarNome(dados);
+        verificarNomeDisponivel(dados);
+        atual.setNome(dados.getNome());
+        atual.setDescricao(dados.getDescricao());
+        return categoriaRepository.save(atual);
+    }
+
+    // Lista sem erro quando vazia (usada pelo painel)
+    public List<Categoria> listarTodas() {
+        return categoriaRepository.findAll();
     }
 
     @Transactional

@@ -52,6 +52,16 @@ public class LivroController {
     }
 
 
+    @PutMapping("/{id}")
+    public ResponseEntity<LivroDto> update(@PathVariable Integer id,
+                                           @RequestParam(value = "categoria", defaultValue = "0") Integer categoriaId,
+                                           @RequestBody LivroDto livroDto) {
+        Livro livro = modelMapper.map(livroDto, Livro.class);
+        Livro atualizado = livroService.atualizar(id, livro, categoriaId);
+        LivroDto atualizadoDto = modelMapper.map(atualizado, LivroDto.class);
+        return ResponseEntity.status(HttpStatus.OK).body(atualizadoDto);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
         livroService.delete(id);
